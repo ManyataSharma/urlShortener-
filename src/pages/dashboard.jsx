@@ -1,25 +1,25 @@
 // can add sonner from shadcn ui after link created
 
-import {useEffect, useState} from "react";
-import {BarLoader} from "react-spinners";
-import {Filter} from "lucide-react";
+import { useEffect, useState } from "react";
+import { BarLoader } from "react-spinners";
+import { Filter } from "lucide-react";
 
-import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
-import {Input} from "@/components/ui/input";
-import {CreateLink} from "@/components/create-link";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { CreateLink } from "@/components/create-link";
 import LinkCard from "@/components/link-card";
 import Error from "@/components/error";
 
 import useFetch from "@/hooks/use-fetch";
 
-import {getUrls} from "@/db/apiUrls";
-import {getClicksForUrls} from "@/db/apiClicks";
-import {UrlState} from "@/context";
+import { getUrls } from "@/db/apiUrls";
+import { getClicksForUrls } from "@/db/apiClicks";
+import { UrlState } from "@/context";
 
 const Dashboard = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const {user} = UrlState();
-  const {loading, error, data: urls, fn: fnUrls} = useFetch(getUrls, user.id);
+  const { user } = UrlState();
+  const { loading, error, data: urls, fn: fnUrls } = useFetch(getUrls, user.id);
   const {
     loading: loadingClicks,
     data: clicks,
@@ -42,25 +42,25 @@ const Dashboard = () => {
   }, [urls?.length]);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8 animate-in fade-in-0 slide-in-from-top-4 duration-500">
       {(loading || loadingClicks) && (
         <BarLoader width={"100%"} color="#36d7b7" />
       )}
       <div className="grid grid-cols-2 gap-4">
-        <Card>
+        <Card className="transition-all duration-200 hover:shadow-lg hover:-translate-y-1">
           <CardHeader>
             <CardTitle>Links Created</CardTitle>
           </CardHeader>
           <CardContent>
-            <p>{urls?.length}</p>
+            <p className="text-2xl font-bold text-blue-500">{urls?.length}</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="transition-all duration-200 hover:shadow-lg hover:-translate-y-1">
           <CardHeader>
             <CardTitle>Total Clicks</CardTitle>
           </CardHeader>
           <CardContent>
-            <p>{clicks?.length}</p>
+            <p className="text-2xl font-bold text-green-500">{clicks?.length}</p>
           </CardContent>
         </Card>
       </div>
@@ -78,9 +78,13 @@ const Dashboard = () => {
         <Filter className="absolute top-2 right-2 p-1" />
       </div>
       {error && <Error message={error?.message} />}
-      {(filteredUrls || []).map((url, i) => (
-        <LinkCard key={i} url={url} fetchUrls={fnUrls} />
-      ))}
+      <div className="space-y-4">
+        {(filteredUrls || []).map((url, i) => (
+          <div key={i} className="animate-in fade-in-0 slide-in-from-left-4 duration-300" style={{ animationDelay: `${i * 100}ms` }}>
+            <LinkCard url={url} fetchUrls={fnUrls} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

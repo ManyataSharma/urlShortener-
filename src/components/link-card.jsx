@@ -1,12 +1,12 @@
 /* eslint-disable react/prop-types */
-import {Copy, Download, LinkIcon, Trash} from "lucide-react";
-import {Link} from "react-router-dom";
-import {Button} from "./ui/button";
+import { Copy, Download, LinkIcon, Trash } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "./ui/button";
 import useFetch from "@/hooks/use-fetch";
-import {deleteUrl} from "@/db/apiUrls";
-import {BeatLoader} from "react-spinners";
+import { deleteUrl } from "@/db/apiUrls";
+import { BeatLoader } from "react-spinners";
 
-const LinkCard = ({url = [], fetchUrls}) => {
+const LinkCard = ({ url = [], fetchUrls }) => {
   const downloadImage = () => {
     const imageUrl = url?.qr;
     const fileName = url?.title; // Desired file name for the downloaded image
@@ -26,13 +26,13 @@ const LinkCard = ({url = [], fetchUrls}) => {
     document.body.removeChild(anchor);
   };
 
-  const {loading: loadingDelete, fn: fnDelete} = useFetch(deleteUrl, url.id);
+  const { loading: loadingDelete, fn: fnDelete } = useFetch(deleteUrl, url.id);
 
   return (
-    <div className="flex flex-col md:flex-row gap-5 border p-4 bg-gray-900 rounded-lg">
+    <div className="flex flex-col md:flex-row gap-5 border p-4 bg-gray-900 rounded-lg transition-all duration-200 hover:shadow-2xl hover:-translate-y-1 hover:border-blue-500/40">
       <img
         src={url?.qr}
-        className="h-32 object-contain ring ring-blue-500 self-start"
+        className="h-32 object-contain ring ring-blue-500 self-start transition-transform duration-200 hover:scale-105"
         alt="qr code"
       />
       <Link to={`/link/${url?.id}`} className="flex flex-col flex-1">
